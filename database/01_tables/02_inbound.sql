@@ -22,6 +22,7 @@ CREATE TABLE dbo.InboundOrder (
     ReceivedAt      DATETIME2(0)      NULL,
     PutAwayAt       DATETIME2(0)      NULL,
     CancelledAt     DATETIME2(0)      NULL,
+    CancelReason    NVARCHAR(500)     NULL,
 
     CONSTRAINT PK_InboundOrder           PRIMARY KEY (InboundOrderId),
     CONSTRAINT UQ_InboundOrder_No        UNIQUE (InboundNo),
@@ -29,7 +30,10 @@ CREATE TABLE dbo.InboundOrder (
     CONSTRAINT UQ_InboundOrder_Id_Owner  UNIQUE (InboundOrderId, OwnerId),
     CONSTRAINT FK_InboundOrder_Owner     FOREIGN KEY (OwnerId)     REFERENCES dbo.Owner (OwnerId),
     CONSTRAINT FK_InboundOrder_Warehouse FOREIGN KEY (WarehouseId) REFERENCES dbo.Warehouse (WarehouseId),
-    CONSTRAINT CK_InboundOrder_Status    CHECK (Status IN ('Draft', 'Confirmed', 'Received', 'PutAway', 'Cancelled'))
+    CONSTRAINT CK_InboundOrder_Status    CHECK (Status IN ('Draft', 'Confirmed', 'Received', 'PutAway', 'Cancelled')),
+    -- Đơn đã hủy phải có lý do và thời điểm hủy
+    CONSTRAINT CK_InboundOrder_Cancel    CHECK (Status <> 'Cancelled'
+                                                OR (CancelReason IS NOT NULL AND CancelledAt IS NOT NULL))
 );
 GO
 

@@ -20,6 +20,8 @@ GO
 :r 02_types/tvp_OrderLines.sql
 
 :r 03_procedures/inbound/sp_CreateInboundOrder.sql
+:r 03_procedures/inbound/sp_ConfirmInboundOrder.sql
+:r 03_procedures/inbound/sp_CancelInboundOrder.sql
 :r 03_procedures/inbound/sp_PutAway.sql
 :r 03_procedures/inbound/sp_ReceiveGoods.sql
 
