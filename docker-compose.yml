@@ -34,5 +34,20 @@ services:
     entrypoint: ["/bin/bash", "/scripts/init-db.sh"]
     restart: "no"
 
+  # Chạy bộ kiểm thử (dựng lại database trước khi chạy): docker compose run --rm db-test
+  db-test:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    profiles: ["test"]
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - ./database:/database:ro
+      - ./scripts:/scripts:ro
+    entrypoint: ["/bin/bash", "/scripts/run-tests.sh"]
+    restart: "no"
+
 volumes:
   mssql-data:

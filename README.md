@@ -48,6 +48,19 @@ Kết nối bằng SSMS / Azure Data Studio:
 - Authentication: SQL Server Authentication — user `sa`, mật khẩu trong `.env`
 - Bật **Trust server certificate**
 
+## Chạy kiểm thử
+
+```bash
+docker compose run --rm db-test
+```
+
+Lệnh này **dựng lại database từ đầu** rồi chạy các bài kiểm thử trong `database/07_tests/`
+(nhập hàng, phân bổ FEFO, xuất hàng, hai phiên tranh chấp cùng một lô, bất biến tồn kho).
+Mỗi kiểm tra in `PASS` / `FAIL`, cuối cùng in bảng tổng kết; có kiểm tra thất bại thì lệnh trả mã lỗi khác 0.
+
+Bài tranh chấp có thể chạy tay trong SSMS (SQLCMD Mode) — xem hướng dẫn ở đầu
+`database/07_tests/test_concurrent_allocation.sql`.
+
 ## Cách chạy (không dùng Docker)
 
 ```bash
