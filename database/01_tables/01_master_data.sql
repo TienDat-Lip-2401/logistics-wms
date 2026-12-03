@@ -123,6 +123,8 @@ CREATE TABLE dbo.Lot (
     CONSTRAINT PK_Lot               PRIMARY KEY (LotId),
     CONSTRAINT FK_Lot_Product       FOREIGN KEY (ProductId) REFERENCES dbo.Product (ProductId),
     CONSTRAINT UQ_Lot_Product_LotNo UNIQUE (ProductId, LotNo),
+    -- Cho phép tồn kho / sổ kho kiểm tra "lô phải thuộc đúng sản phẩm"
+    CONSTRAINT UQ_Lot_Product_Lot   UNIQUE (ProductId, LotId),
     CONSTRAINT CK_Lot_Dates         CHECK (ExpiryDate IS NULL OR ManufactureDate IS NULL
                                            OR ExpiryDate > ManufactureDate)
 );

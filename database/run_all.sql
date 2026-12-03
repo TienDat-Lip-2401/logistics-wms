@@ -38,6 +38,7 @@ GO
 :r 03_procedures/billing/sp_ClosePeriod.sql
 :r 03_procedures/billing/sp_ReconcileCOD.sql
 
+:r 04_triggers/trg_InventoryLedger_ReadOnly.sql
 :r 04_triggers/trg_AuditLog.sql
 :r 04_triggers/trg_BlockClosedPeriod.sql
 
