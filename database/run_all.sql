@@ -18,6 +18,7 @@ GO
 :r 01_tables/06_billing.sql
 
 :r 02_types/tvp_OrderLines.sql
+:r 02_types/tvp_ReceiptLines.sql
 
 :r 03_procedures/inbound/sp_CreateInboundOrder.sql
 :r 03_procedures/inbound/sp_ConfirmInboundOrder.sql

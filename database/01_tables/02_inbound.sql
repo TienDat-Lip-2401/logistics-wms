@@ -136,3 +136,7 @@ GO
    ------------------------------------------------------------- */
 CREATE SEQUENCE dbo.seq_InboundNo AS INT START WITH 1 INCREMENT BY 1 NO CACHE;
 GO
+
+-- Số thứ tự cho số phiếu nhận RC-yyyyMMdd-nnnnnn
+CREATE SEQUENCE dbo.seq_ReceiptNo AS INT START WITH 1 INCREMENT BY 1 NO CACHE;
+GO
