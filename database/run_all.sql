@@ -2,6 +2,12 @@
    Chạy toàn bộ script theo thứ tự.
    SSMS: bật Query > SQLCMD Mode, hoặc: sqlcmd -S localhost -E -i run_all.sql
    ============================================================= */
+-- sqlcmd mặc định QUOTED_IDENTIFIER OFF; cột tính toán PERSISTED, filtered index
+-- và procedure dùng chúng bắt buộc ON (SSMS mặc định đã ON)
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+
 :r 00_create_database.sql
 
 :r 01_tables/01_master_data.sql

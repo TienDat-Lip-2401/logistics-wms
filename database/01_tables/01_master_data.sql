@@ -41,6 +41,8 @@ CREATE TABLE dbo.Product (
     CONSTRAINT PK_Product              PRIMARY KEY (ProductId),
     CONSTRAINT FK_Product_Owner        FOREIGN KEY (OwnerId) REFERENCES dbo.Owner (OwnerId),
     CONSTRAINT UQ_Product_Owner_Sku    UNIQUE (OwnerId, Sku),
+    -- Cho phép chứng từ kiểm tra "sản phẩm phải thuộc đúng chủ hàng của đơn"
+    CONSTRAINT UQ_Product_Owner_Product UNIQUE (OwnerId, ProductId),
     CONSTRAINT CK_Product_ShelfLife    CHECK (ShelfLifeDays IS NULL OR ShelfLifeDays > 0),
     CONSTRAINT CK_Product_Weight       CHECK (WeightKg IS NULL OR WeightKg > 0)
 );
