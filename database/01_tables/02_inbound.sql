@@ -109,8 +109,9 @@ GO
 
 /* -------------------------------------------------------------
    Cất lên kệ: chuyển hàng từ khu nhận hàng lên ô kệ STORAGE.
-   Một dòng nhận có thể chia ra nhiều ô kệ.
-   Tổng Qty của một dòng nhận phải bằng ReceiptLine.Qty (procedure kiểm tra).
+   Một dòng nhận có thể chia ra nhiều ô kệ và cất làm nhiều đợt
+   (cùng lô, cùng ô ở hai đợt khác nhau là hai dòng).
+   Tổng Qty đã cất của một dòng nhận không vượt ReceiptLine.Qty (procedure kiểm tra).
    ------------------------------------------------------------- */
 CREATE TABLE dbo.PutAwayLine (
     PutAwayLineId  INT IDENTITY(1,1) NOT NULL,
@@ -123,9 +124,12 @@ CREATE TABLE dbo.PutAwayLine (
     CONSTRAINT PK_PutAwayLine             PRIMARY KEY (PutAwayLineId),
     CONSTRAINT FK_PutAwayLine_ReceiptLine FOREIGN KEY (ReceiptLineId) REFERENCES dbo.ReceiptLine (ReceiptLineId),
     CONSTRAINT FK_PutAwayLine_Location    FOREIGN KEY (ToLocationId)  REFERENCES dbo.Location (LocationId),
-    CONSTRAINT UQ_PutAwayLine_Line_Loc    UNIQUE (ReceiptLineId, ToLocationId),
     CONSTRAINT CK_PutAwayLine_Qty         CHECK (Qty > 0)
 );
+GO
+
+-- Tính "đã cất bao nhiêu" cho từng dòng nhận
+CREATE INDEX IX_PutAwayLine_ReceiptLine ON dbo.PutAwayLine (ReceiptLineId) INCLUDE (Qty);
 GO
 
 /* -------------------------------------------------------------

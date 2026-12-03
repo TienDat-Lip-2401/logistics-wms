@@ -63,7 +63,7 @@ Các quy tắc luôn phải đúng, ở mọi thời điểm. Mỗi quy tắc c�
 | 1 | Chủ hàng | Báo sắp gửi hàng: sản phẩm, số lượng dự kiến, ngày dự kiến | Đơn nhập (`Draft`) | Không đổi |
 | 2 | Điều phối kho | Duyệt đơn | Đơn nhập → `Confirmed` | Không đổi |
 | 3 | Thủ kho | Đếm hàng thực tế khi xe tới, ghi **lô và hạn dùng** từng dòng | Phiếu nhận hàng; đơn nhập → `Received` | **+ Tồn thực tế** ở vị trí `RECEIVING`; ghi sổ kho `RECEIVE` |
-| 4 | Thủ kho | Cất hàng lên kệ | Phiếu cất hàng; đơn nhập → `PutAway` | **− RECEIVING, + STORAGE**; ghi 2 dòng sổ kho `PUTAWAY` |
+| 4 | Thủ kho | Cất hàng lên kệ, **có thể chia nhiều đợt**, một lô chia được ra nhiều ô | Dòng cất hàng; đơn nhập → `PutAway` khi đã cất hết | **− RECEIVING, + STORAGE**; ghi 2 dòng sổ kho `PUTAWAY` |
 
 Một dòng đơn nhập có thể được nhận thành **nhiều lô** (cùng sản phẩm, khác hạn dùng).
 
@@ -274,3 +274,4 @@ flowchart LR
 - Hủy hoặc trả lại đơn sau khi đã lấy hàng.
 - Phân bổ một phần, xuất bù phần thiếu.
 - Gộp nhiều đơn vào một lần lấy hàng (wave picking).
+- Sức chứa ô kệ (số pallet, tải trọng) và quy tắc không trộn SKU trong một ô.

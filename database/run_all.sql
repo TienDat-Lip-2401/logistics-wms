@@ -19,6 +19,7 @@ GO
 
 :r 02_types/tvp_OrderLines.sql
 :r 02_types/tvp_ReceiptLines.sql
+:r 02_types/tvp_PutAwayLines.sql
 
 :r 03_procedures/inbound/sp_CreateInboundOrder.sql
 :r 03_procedures/inbound/sp_ConfirmInboundOrder.sql
