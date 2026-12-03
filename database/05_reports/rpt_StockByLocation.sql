@@ -108,6 +108,9 @@ BEGIN
     JOIN dbo.Product p   ON p.ProductId = s.ProductId
     WHERE @Sku IS NULL OR p.Sku = @Sku
     ORDER BY w.WarehouseCode, s.LocationCode, o.OwnerCode, p.Sku,
-             CASE WHEN s.ExpiryDate IS NULL THEN 1 ELSE 0 END, s.ExpiryDate, s.LotNo;
+             CASE WHEN s.ExpiryDate IS NULL THEN 1 ELSE 0 END, s.ExpiryDate, s.LotNo
+    -- Biên dịch lại với giá trị thật của @OwnerId, @Sku...: lọc một SKU thành seek
+    -- (Product theo mã → tồn theo UQ_InventoryBalance_Key) thay vì đọc tồn cả kho rồi mới lọc.
+    OPTION (RECOMPILE);
 END
 GO

@@ -67,14 +67,19 @@ CREATE TABLE dbo.InventoryLedger (
 );
 GO
 
+/* Index sổ kho: đã đo trên ~2 triệu dòng (database/08_perf, docs/performance.md).
+   Hai index đều "bao phủ" (covering): đủ cột cho báo cáo, không phải quay lại bảng gốc. */
+
 -- Cộng sổ theo dòng tồn (đối chiếu bất biến, thẻ kho theo lô)
+-- và nhập - xuất - tồn lọc theo chủ hàng (seek theo OwnerId; TxnType để phân loại nhập/xuất)
 CREATE INDEX IX_InventoryLedger_Key
     ON dbo.InventoryLedger (OwnerId, ProductId, LotId, LocationId)
-    INCLUDE (QtyChange, TxnAt);
+    INCLUDE (QtyChange, TxnAt, TxnType);
 GO
 
--- Báo cáo nhập - xuất - tồn theo kỳ
+-- Lọc theo thời gian: nhập - xuất - tồn mọi chủ hàng, tốc độ bán 30 ngày (rpt_ExpiringStock).
+-- LocationId để suy ra kho; thiếu nó báo cáo phải quét cả bảng gốc.
 CREATE INDEX IX_InventoryLedger_TxnAt
     ON dbo.InventoryLedger (TxnAt)
-    INCLUDE (TxnType, OwnerId, ProductId, QtyChange);
+    INCLUDE (TxnType, OwnerId, ProductId, LocationId, QtyChange);
 GO

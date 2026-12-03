@@ -21,8 +21,9 @@ database/
   05_reports/              Báo cáo
   06_seed/                 Dữ liệu mẫu
   07_tests/                Kịch bản kiểm thử
+  08_perf/                 Dữ liệu ~2 triệu dòng + script đo hiệu năng (không nằm trong run_all)
   run_all.sql              Chạy toàn bộ theo thứ tự
-docs/                      ERD, luồng nghiệp vụ
+docs/                      ERD, luồng nghiệp vụ, đo hiệu năng (performance.md, perf/*.sqlplan)
 scripts/init-db.sh         Dựng database trong Docker
 docker-compose.yml         SQL Server 2022 + tự động dựng database
 ```
@@ -89,6 +90,25 @@ Mỗi kiểm tra in `PASS` / `FAIL`, cuối cùng in bảng tổng kết; có ki
 
 Bài tranh chấp có thể chạy tay trong SSMS (SQLCMD Mode) — xem hướng dẫn ở đầu
 `database/07_tests/test_concurrent_allocation.sql`.
+
+## Hiệu năng
+
+Index được chọn theo số đo trên dữ liệu khoảng 2 triệu dòng sổ kho (2 năm vận hành),
+xem chi tiết trong [docs/performance.md](docs/performance.md).
+
+| Báo cáo | Logical reads trước → sau |
+|---|---|
+| Hàng sắp hết hạn | 20.675 → 1.734 (−92%) |
+| Nhập – xuất – tồn, lọc 1 chủ hàng | 20.510 → 2.120 (−90%) |
+| Tồn của 1 SKU | 4.723 → 243 (−95%) |
+
+Chi phí ghi sổ kho tăng 1,4%. Các phương án đã thử rồi **loại** kèm lý do (columnstore, index có lọc trên tồn)
+cũng được ghi lại trong tài liệu.
+
+```bash
+docker compose run --rm db-bench      # dựng lại + sinh ~2 triệu dòng + đo (database đo là đồ bỏ)
+docker compose run --rm db-init       # đo xong dựng lại database sạch
+```
 
 ## Cách chạy (không dùng Docker)
 

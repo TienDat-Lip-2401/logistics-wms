@@ -49,5 +49,20 @@ services:
     entrypoint: ["/bin/bash", "/scripts/run-tests.sh"]
     restart: "no"
 
+  # Đo hiệu năng trên ~2 triệu dòng sổ kho (database đo là đồ bỏ): docker compose run --rm db-bench
+  db-bench:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    profiles: ["bench"]
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - ./database:/database:ro
+      - ./scripts:/scripts:ro
+    entrypoint: ["/bin/bash", "/scripts/run-bench.sh"]
+    restart: "no"
+
 volumes:
   mssql-data:

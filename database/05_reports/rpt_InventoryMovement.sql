@@ -16,7 +16,10 @@
      Tồn cuối    = Tồn đầu + Nhập − Xuất + Điều chỉnh + Điều chuyển
    Dòng "Cộng" theo chủ hàng – kho: GROUPING SETS.
 
-   Hiệu năng: lọc thời gian dạng TxnAt < @ToExcl (không bọc hàm quanh cột) để dùng được index.
+   Hiệu năng (đo trên ~2 triệu dòng, xem docs/performance.md):
+     - lọc thời gian dạng TxnAt < @ToExcl (không bọc hàm quanh cột) để dùng được index;
+     - mọi chủ hàng: đọc IX_InventoryLedger_TxnAt (index bao phủ, hẹp hơn bảng gốc);
+     - một chủ hàng: OPTION (RECOMPILE) → seek IX_InventoryLedger_Key theo OwnerId.
    Tồn đầu phải cộng toàn bộ lịch sử trước kỳ; khi dữ liệu lớn, hướng xử lý là lưu sẵn tồn cuối
    của các kỳ đã khóa sổ (sp_ClosePeriod, Giai đoạn 6) rồi chỉ cộng phát sinh sau kỳ đó.
 
@@ -109,6 +112,10 @@ BEGIN
         (o.OwnerCode, w.WarehouseCode, p.Sku, p.ProductName, p.Uom),   -- từng SKU
         (o.OwnerCode, w.WarehouseCode)                                 -- dòng cộng chủ hàng – kho
     )
-    ORDER BY o.OwnerCode, w.WarehouseCode, GROUPING(p.Sku), p.Sku;
+    ORDER BY o.OwnerCode, w.WarehouseCode, GROUPING(p.Sku), p.Sku
+    -- Biên dịch lại mỗi lần với giá trị thật của @OwnerId...: điều kiện "(@X IS NULL OR cột = @X)"
+    -- được rút gọn, lọc chủ hàng thành seek trên IX_InventoryLedger_Key thay vì quét cả sổ kho.
+    -- Báo cáo chạy ít, vài ms biên dịch không đáng kể.
+    OPTION (RECOMPILE);
 END
 GO
