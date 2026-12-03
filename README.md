@@ -36,6 +36,14 @@ cp .env.example .env                  # rồi đổi MSSQL_SA_PASSWORD
 docker compose up -d                  # khởi động SQL Server + dựng database + dữ liệu mẫu
 ```
 
+**Dữ liệu mẫu** ([database/06_seed/seed_data.sql](database/06_seed/seed_data.sql)): 3 chủ hàng (tên hư cấu), 2 kho,
+50 vị trí, 100 SKU, 90 ngày hoạt động gần nhất — khoảng 200 đơn nhập, 900 đơn xuất, 3 500 dòng sổ kho.
+Mọi nghiệp vụ trong dữ liệu mẫu đều chạy qua đúng các stored procedure thật (nhận, cất, phân bổ FEFO, lấy hàng, hủy),
+sau đó dời thời gian về ngày giả lập; cuối script tự kiểm tra bất biến tồn kho.
+Dữ liệu tất định: dựng lại bao nhiêu lần cũng ra cùng một bộ dữ liệu (ngày tính tương đối theo hôm nay).
+Hôm nay có sẵn đơn ở các trạng thái chờ xử lý, lô đã hết hạn / sắp hết hạn, hàng còn nằm ở khu nhận hàng.
+Dựng database mất khoảng 1 phút.
+
 | Lệnh | Tác dụng |
 |---|---|
 | `docker compose run --rm db-init` | Dựng lại database từ đầu sau khi sửa script (xóa dữ liệu cũ) |
