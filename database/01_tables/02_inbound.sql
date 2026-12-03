@@ -123,3 +123,12 @@ CREATE TABLE dbo.PutAwayLine (
     CONSTRAINT CK_PutAwayLine_Qty         CHECK (Qty > 0)
 );
 GO
+
+/* -------------------------------------------------------------
+   Số thứ tự cho số đơn nhập IB-yyyyMMdd-nnnnnn.
+   SEQUENCE: không trùng khi nhiều người tạo đơn cùng lúc, không cần khóa;
+   có thể nhảy số khi transaction bị hủy (chấp nhận được với chứng từ kho,
+   khác hóa đơn tài chính bắt buộc số liên tục).
+   ------------------------------------------------------------- */
+CREATE SEQUENCE dbo.seq_InboundNo AS INT START WITH 1 INCREMENT BY 1 NO CACHE;
+GO
