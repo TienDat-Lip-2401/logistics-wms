@@ -56,6 +56,27 @@ Kết nối bằng SSMS / Azure Data Studio:
 - Authentication: SQL Server Authentication — user `sa`, mật khẩu trong `.env`
 - Bật **Trust server certificate**
 
+## Báo cáo
+
+Ba stored procedure chỉ đọc trong [database/05_reports/](database/05_reports/):
+
+```sql
+-- Nhập – xuất – tồn theo kỳ (đọc sổ kho; có dòng cộng theo chủ hàng – kho)
+EXEC dbo.rpt_InventoryMovement @FromDate = '2026-11-01', @ToDate = '2026-11-30', @OwnerCode = 'HMC';
+
+-- Tồn hiện tại theo vị trí – lô – hạn dùng, kèm thứ tự sẽ xuất theo FEFO
+EXEC dbo.rpt_StockByLocation @WarehouseCode = 'HN01', @Sku = 'SUA-CU-S';
+
+-- Lô sắp hết hạn / đã hết hạn, kèm dự báo số lượng còn tồn khi hết hạn (phải hủy)
+EXEC dbo.rpt_ExpiringStock @Days = 30;
+```
+
+| Báo cáo | Kỹ thuật chính |
+|---|---|
+| `rpt_InventoryMovement` | Chuỗi CTE, cộng có điều kiện trên sổ kho (một lần đọc), `GROUPING SETS` cho dòng cộng |
+| `rpt_StockByLocation` | `SUM() OVER (PARTITION BY vị trí)`, `ROW_NUMBER()` theo cùng quy tắc FEFO với `sp_AllocateStock` |
+| `rpt_ExpiringStock` | `STRING_AGG` vị trí, tốc độ bán 30 ngày từ sổ PICK, lũy kế `SUM() OVER (ORDER BY hạn dùng)` để dự báo lô nào bán không kịp |
+
 ## Chạy kiểm thử
 
 ```bash
@@ -63,7 +84,7 @@ docker compose run --rm db-test
 ```
 
 Lệnh này **dựng lại database từ đầu** rồi chạy các bài kiểm thử trong `database/07_tests/`
-(nhập hàng, phân bổ FEFO, xuất hàng, hai phiên tranh chấp cùng một lô, bất biến tồn kho).
+(nhập hàng, phân bổ FEFO, xuất hàng, báo cáo, hai phiên tranh chấp cùng một lô, bất biến tồn kho).
 Mỗi kiểm tra in `PASS` / `FAIL`, cuối cùng in bảng tổng kết; có kiểm tra thất bại thì lệnh trả mã lỗi khác 0.
 
 Bài tranh chấp có thể chạy tay trong SSMS (SQLCMD Mode) — xem hướng dẫn ở đầu

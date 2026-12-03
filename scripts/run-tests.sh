@@ -15,6 +15,7 @@ bash /scripts/init-db.sh
 "${SQLCMD[@]}" -i "$T/test_inbound_flow.sql"
 "${SQLCMD[@]}" -i "$T/test_fefo_allocation.sql"
 "${SQLCMD[@]}" -i "$T/test_outbound_flow.sql"
+"${SQLCMD[@]}" -i "$T/test_reports.sql"
 
 # 3. Tranh chấp: hai phiên sqlcmd chạy song song
 "${SQLCMD[@]}" -v Part=setup -i "$T/test_concurrent_allocation.sql"
