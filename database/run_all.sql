@@ -28,6 +28,7 @@ GO
 :r 03_procedures/inbound/sp_ReceiveGoods.sql
 
 :r 03_procedures/outbound/sp_AllocateStock.sql
+:r 03_procedures/outbound/sp_CancelOutboundOrder.sql
 :r 03_procedures/outbound/sp_ConfirmPick.sql
 :r 03_procedures/outbound/sp_CreateOutboundOrder.sql
 

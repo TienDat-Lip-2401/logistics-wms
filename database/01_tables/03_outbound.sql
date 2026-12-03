@@ -29,6 +29,7 @@ CREATE TABLE dbo.OutboundOrder (
     PickedAt         DATETIME2(0)      NULL,
     ShippedAt        DATETIME2(0)      NULL,
     CancelledAt      DATETIME2(0)      NULL,
+    CancelReason     NVARCHAR(500)     NULL,
 
     CONSTRAINT PK_OutboundOrder           PRIMARY KEY (OutboundOrderId),
     CONSTRAINT UQ_OutboundOrder_No        UNIQUE (OutboundNo),
@@ -37,7 +38,10 @@ CREATE TABLE dbo.OutboundOrder (
     CONSTRAINT FK_OutboundOrder_Owner     FOREIGN KEY (OwnerId)     REFERENCES dbo.Owner (OwnerId),
     CONSTRAINT FK_OutboundOrder_Warehouse FOREIGN KEY (WarehouseId) REFERENCES dbo.Warehouse (WarehouseId),
     CONSTRAINT CK_OutboundOrder_Cod       CHECK (CodAmount >= 0),
-    CONSTRAINT CK_OutboundOrder_Status    CHECK (Status IN ('Draft', 'Allocated', 'Picked', 'Shipped', 'Cancelled'))
+    CONSTRAINT CK_OutboundOrder_Status    CHECK (Status IN ('Draft', 'Allocated', 'Picked', 'Shipped', 'Cancelled')),
+    -- Đơn đã hủy phải có lý do và thời điểm hủy
+    CONSTRAINT CK_OutboundOrder_Cancel    CHECK (Status <> 'Cancelled'
+                                                 OR (CancelReason IS NOT NULL AND CancelledAt IS NOT NULL))
 );
 GO
 
