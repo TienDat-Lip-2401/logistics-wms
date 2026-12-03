@@ -275,3 +275,4 @@ flowchart LR
 - Phân bổ một phần, xuất bù phần thiếu.
 - Gộp nhiều đơn vào một lần lấy hàng (wave picking).
 - Sức chứa ô kệ (số pallet, tải trọng) và quy tắc không trộn SKU trong một ô.
+- Hạn dùng tối thiểu còn lại khi xuất (ví dụ siêu thị chỉ nhận hàng còn ≥ 30 ngày): hiện chỉ loại lô đã hết hạn.
