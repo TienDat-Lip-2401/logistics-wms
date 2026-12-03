@@ -107,3 +107,7 @@ CREATE INDEX IX_Allocation_Active_Lot_Location
     INCLUDE (Qty)
     WHERE Status = 'Active';
 GO
+
+-- Số thứ tự cho số đơn xuất OB-yyyyMMdd-nnnnnn (xem giải thích ở seq_InboundNo)
+CREATE SEQUENCE dbo.seq_OutboundNo AS INT START WITH 1 INCREMENT BY 1 NO CACHE;
+GO
